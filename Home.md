@@ -9,7 +9,7 @@ $ nave use 8.17.0
 $ (cd programs/server && npm install)
 $ export DBNAME=codex2020
 $ export MONGO_URL='mongodb://127.0.0.1:27017/'$DBNAME'?replicaSet=meteor'
-$ export MONGO_OPLOG_URL='mongodb://127.0.0.1:27017/local?authSource='$DBNAME
+$ export MONGO_OPLOG_URL='mongodb://127.0.0.1:27017/local?replicaSet=meteor&authSource='$DBNAME
 $ export ROOT_URL='https://codexian.us'
 $ export PORT=3000
 $ export METEOR_SETTINGS="$(cat private/settings.json)"
