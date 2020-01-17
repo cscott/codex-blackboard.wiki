@@ -4,6 +4,7 @@ Running codex-blackboard on codexian.us:
 ```
 $ cd codex-blackboard-2020
 $ meteor build --directory /home/codex/codex-blackboard-deploy
+$ ln -s ~/codex-blackboard-2020/private ~/codex-blackboard-deploy/bundle/
 $ cd ~/codex-blackboard-deploy/bundle
 $ nave use 8.17.0
 $ (cd programs/server && npm install)
@@ -16,7 +17,9 @@ $ export METEOR_SETTINGS="$(cat private/settings.json)"
 $ node main.js
 ```
 
-If the server is restarted, it might be necessary to restart the replication set as well.
+To update, re-run the `meteor build`, `ln -s`, and `npm install` steps before killing the `node main.js` process and restarting.  Note `meteor build` will completely remove the `codex-blackboard-deploy` directory, so you have to `cd ~/codex-blackboard-deploy` before restarting `node main.js`.
+
+If the VM is restarted, it might be necessary to restart the replication set as well.
 The start command is stolen from https://github.com/zodern/meteor-up/blob/master/src/plugins/mongo/assets/mongo-start.sh:
 ```
 $ mongo
