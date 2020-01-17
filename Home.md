@@ -7,9 +7,34 @@ $ meteor build --directory /home/codex/codex-blackboard-deploy
 $ cd ~/codex-blackboard-deploy/bundle
 $ nave use 8.17.0
 $ (cd programs/server && npm install)
-$ export MONGO_URL='mongodb://127.0.0.1:27017/codex2020'
+$ export DBNAME=codex2020
+$ export MONGO_URL='mongodb://127.0.0.1:27017/'$DBNAME'?replicaSet=meteor'
+$ export MONGO_OPLOG_URL='mongodb://127.0.0.1:27017/local?authSource='$DBNAME
 $ export ROOT_URL='https://codexian.us'
 $ export PORT=3000
 $ export METEOR_SETTINGS="$(cat private/settings.json)"
 $ node main.js
+```
+
+If the server is restarted, it might be necessary to restart the replication set as well.
+The start command is stolen from https://github.com/zodern/meteor-up/blob/master/src/plugins/mongo/assets/mongo-start.sh:
+```
+$ mongo
+MongoDB shell version v3.6.16
+connecting to: mongodb://127.0.0.1:27017/?gssapiServiceName=mongodb
+...
+> rs.initiate({_id: "meteor", members: [{_id: 0, host: "127.0.0.1:27017"}]});
+{
+	"ok" : 1,
+	"operationTime" : Timestamp(1579250368, 1),
+	"$clusterTime" : {
+		"clusterTime" : Timestamp(1579250368, 1),
+		"signature" : {
+			"hash" : BinData(0,"AAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+			"keyId" : NumberLong(0)
+		}
+	}
+}
+> ^D
+bye
 ```
