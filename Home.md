@@ -41,3 +41,11 @@ connecting to: mongodb://127.0.0.1:27017/?gssapiServiceName=mongodb
 > ^D
 bye
 ```
+
+2021 update: The above didn't quite work for me -- I got error messages saying --replSet had to be on the command line.
+So: ssh ubuntu@codexian.us (so that you can sudo) and then:
+```
+$ sudo service mongodb stop
+$ sudo mongodb --config /etc/mongod.conf --replSet meteor &
+```
+I'm sure there's a better way to do that, and my 2020 self must have figured it out, but that worked for me.
