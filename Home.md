@@ -46,7 +46,7 @@ bye
 So: ssh ubuntu@codexian.us (so that you can sudo) and then:
 ```
 $ sudo service mongodb stop
-$ sudo mongodb --config /etc/mongod.conf --replSet meteor &
+$ sudo mongod --config /etc/mongod.conf --replSet meteor &
 ```
 I'm sure there's a better way to do that, and my 2020 self must have figured it out, but that worked for me.
 
