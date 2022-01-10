@@ -8,7 +8,7 @@ $ ln -s ~/codex-blackboard-2020/private ~/codex-blackboard-deploy/bundle/
 $ cd ~/codex-blackboard-deploy/bundle
 $ nave use 8.17.0
 $ (cd programs/server && npm install)
-$ export DBNAME=codex2021
+$ export DBNAME=codex2022
 $ export MONGO_URL='mongodb://127.0.0.1:27017/'$DBNAME'?replicaSet=meteor'
 $ export MONGO_OPLOG_URL='mongodb://127.0.0.1:27017/local?replicaSet=meteor&authSource='$DBNAME
 $ export ROOT_URL='https://codexian.us'
@@ -51,3 +51,5 @@ $ sudo mongod --config /etc/mongod.conf --replSet meteor &
 I'm sure there's a better way to do that, and my 2020 self must have figured it out, but that worked for me.
 
 To start fresh in a new year, just update `private/settings.json` and change `DBNAME` above.
+
+2022 update: see `~codex/ANNUAL-TASKS.txt` for a description of other annual tasks that need to be performed, like renewing letsencrypt certificates.
